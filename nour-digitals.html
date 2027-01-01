@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="burgundy" data-dark="false" data-glass="true" data-borders="true" data-motion="true" data-compact="false">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nour Digitals — Personal Life OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ============================================
+       LIVE CSS-VARIABLE THEME ENGINE
+       ============================================ */
+    :root {
+      --bg-canvas: #FAF5F3;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-card-solid: #FFFFFF;
+      --bg-subtle: rgba(74, 21, 37, 0.04);
+      --sidebar-from: #4A1525;
+      --sidebar-to: #3A0F1C;
+      --sidebar-text: #F7ECEE;
+      --sidebar-muted: rgba(247, 236, 238, 0.62);
+      --sidebar-active: rgba(255, 255, 255, 0.14);
+      --text-primary: #2B1219;
+      --text-secondary: #6E5058;
+      --text-muted: #9A7E85;
+      --border-color: rgba(74, 21, 37, 0.09);
+      --accent: #6B1D34;
+      --accent-soft: rgba(107, 29, 52, 0.1);
+      --accent-text: #FFFFFF;
+      --shadow-card: 0 10px 30px -12px rgba(74, 21, 37, 0.1), 0 2px 8px -2px rgba(74, 21, 37, 0.04);
+      --shadow-hover: 0 18px 36px -14px rgba(74, 21, 37, 0.18), 0 4px 12px -4px rgba(74, 21, 37, 0.08);
+      --sage: #4A6B53;
+      --rose: #C48B9F;
+      --amber: #C88A3B;
+      --navy: #263B59;
+      --card-pad: 1.5rem;
+    }
+
+    /* Theme: Midnight Navy */
+    [data-theme="navy"] {
+      --bg-canvas: #F3F6FA;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-subtle: rgba(26, 39, 64, 0.045);
+      --sidebar-from: #1A2740;
+      --sidebar-to: #10192B;
+      --sidebar-text: #EEF3FA;
+      --sidebar-muted: rgba(238, 243, 250, 0.62);
+      --text-primary: #142033;
+      --text-secondary: #4D5E78;
+      --text-muted: #7C8CA3;
+      --border-color: rgba(26, 39, 64, 0.09);
+      --accent: #263B59;
+      --accent-soft: rgba(38, 59, 89, 0.1);
+      --shadow-card: 0 10px 30px -12px rgba(20, 32, 51, 0.1);
+      --shadow-hover: 0 18px 36px -14px rgba(20, 32, 51, 0.18);
+    }
+
+    /* Theme: Sage Green */
+    [data-theme="sage"] {
+      --bg-canvas: #F4F6F3;
+      --bg-card: rgba(255, 255, 255, 0.93);
+      --bg-subtle: rgba(47, 69, 56, 0.05);
+      --sidebar-from: #2F4538;
+      --sidebar-to: #203127;
+      --sidebar-text: #EEF4F0;
+      --sidebar-muted: rgba(238, 244, 240, 0.62);
+      --text-primary: #1B2920;
+      --text-secondary: #53665A;
+      --text-muted: #7E9184;
+      --border-color: rgba(47, 69, 56, 0.1);
+      --accent: #4A6B53;
+      --accent-soft: rgba(74, 107, 83, 0.12);
+      --shadow-card: 0 10px 30px -12px rgba(27, 41, 32, 0.1);
+      --shadow-hover: 0 18px 36px -14px rgba(27, 41, 32, 0.18);
+    }
+
+    /* Theme: Warm Espresso */
+    [data-theme="espresso"] {
+      --bg-canvas: #F8F4F0;
+      --bg-card: rgba(255, 253, 250, 0.94);
+      --bg-subtle: rgba(56, 38, 30, 0.05);
+      --sidebar-from: #38261E;
+      --sidebar-to: #261913;
+      --sidebar-text: #F7F1EB;
+      --sidebar-muted: rgba(247, 241, 235, 0.62);
+      --text-primary: #261A14;
+      --text-secondary: #665147;
+      --text-muted: #937C71;
+      --border-color: rgba(56, 38, 30, 0.1);
+      --accent: #6E4735;
+      --accent-soft: rgba(110, 71, 53, 0.11);
+      --shadow-card: 0 10px 30px -12px rgba(38, 26, 20, 0.11);
+      --shadow-hover: 0 18px 36px -14px rgba(38, 26, 20, 0.2);
+    }
+
+    /* Theme: Soft Plum */
+    [data-theme="plum"] {
+      --bg-canvas: #F7F3F7;
+      --bg-card: rgba(255, 255, 255, 0.93);
+      --bg-subtle: rgba(61, 36, 60, 0.05);
+      --sidebar-from: #3D243C;
+      --sidebar-to: #2A1729;
+      --sidebar-text: #F6EEF6;
+      --sidebar-muted: rgba(246, 238, 246, 0.62);
+      --text-primary: #281727;
+      --text-secondary: #634A62;
+      --text-muted: #8E758D;
+      --border-color: rgba(61, 36, 60, 0.09);
+      --accent: #6D3B6B;
+      --accent-soft: rgba(109, 59, 107, 0.11);
+      --shadow-card: 0 10px 30px -12px rgba(40, 23, 39, 0.1);
+      --shadow-hover: 0 18px 36px -14px rgba(40, 23, 39, 0.18);
+    }
+
+    /* Theme: Blush & Silk */
+    [data-theme="blush"] {
+      --bg-canvas: #FCF5F7;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-subtle: rgba(125, 78, 93, 0.05);
+      --sidebar-from: #7D4E5D;
+      --sidebar-to: #5E3744;
+      --sidebar-text: #FFF7F9;
+      --sidebar-muted: rgba(255, 247, 249, 0.72);
+      --text-primary: #3D212A;
+      --text-secondary: #785460;
+      --text-muted: #A3828D;
+      --border-color: rgba(125, 78, 93, 0.12);
+      --accent: #9E5E72;
+      --accent-soft: rgba(158, 94, 114, 0.12);
+      --shadow-card: 0 10px 30px -12px rgba(125, 78, 93, 0.12);
+      --shadow-hover: 0 18px 36px -14px rgba(125, 78, 93, 0.22);
+    }
+
+    /* Dark Mode Override */
+    [data-dark="true"] {
+      --bg-canvas: #141012;
+      --bg-card: rgba(28, 22, 25, 0.88);
+      --bg-card-solid: #1D171A;
+      --bg-subtle: rgba(255, 255, 255, 0.05);
+      --text-primary: #F5ECEF;
+      --text-secondary: #BFAAB1;
+      --text-muted: #8C777E;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+      --shadow-hover: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Glass & Motion Utility Flags */
+    [data-compact="true"] { --card-pad: 1.05rem; }
+    [data-glass="false"] .kd-card { backdrop-filter: none; background: var(--bg-card-solid); }
+    [data-borders="false"] .kd-card { border-color: transparent !important; }
+    [data-motion="false"] * { animation: none !important; transition-duration: 0.01ms !important; }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      margin: 0;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(107, 29, 52, 0.2); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(107, 29, 52, 0.35); }
+
+    /* Sidebar Gradient */
+    .kd-sidebar {
+      background: linear-gradient(175deg, var(--sidebar-from) 0%, var(--sidebar-to) 100%);
+      color: var(--sidebar-text);
+      transition: background 0.35s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Elevated Card */
+    .kd-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: 1.25rem;
+      padding: var(--card-pad);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+    .kd-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Page Transition Animation */
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-view { display: none; }
+    .page-view.active {
+      display: block;
+      animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Progress Bar Shimmer */
+    .kd-progress-fill {
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ============================================
+       BESPOKE TACTILE FOLDER CARDS
+       ============================================ */
+    .folder-card {
+      position: relative;
+      border-radius: 0 18px 18px 18px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -10px rgba(32, 12, 18, 0.28), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .folder-card::before {
+      content: '';
+      position: absolute;
+      top: -11px;
+      left: 0;
+      width: 42%;
+      height: 13px;
+      border-radius: 10px 12px 0 0;
+      background: inherit;
+      filter: brightness(0.92);
+      z-index: 0;
+    }
+    .folder-card:hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 18px 32px -12px rgba(32, 12, 18, 0.38), inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    /* Zebra Editorial Stripe */
+    .tex-zebra {
+      background-color: #F4EFEA;
+      background-image:
+        repeating-linear-gradient(
+          -28deg,
+          #1E1918 0px, #1E1918 14px,
+          transparent 14px, transparent 29px
+        ),
+        repeating-linear-gradient(
+          -34deg,
+          rgba(30,25,24,0.85) 0px, rgba(30,25,24,0.85) 9px,
+          transparent 9px, transparent 42px
+        );
+    }
+    /* Glossy Burgundy Croc/Leather */
+    .tex-croc {
+      background-color: #4A1120;
+      background-image:
+        linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 45%, rgba(0,0,0,0.32) 100%),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 1px, transparent 1px, transparent 14px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 18px);
+    }
+    /* Tortoiseshell */
+    .tex-tortoise {
+      background:
+        radial-gradient(ellipse at 20% 30%, #B87B3B 0%, transparent 48%),
+        radial-gradient(ellipse at 75% 25%, #6B3B1E 0%, transparent 45%),
+        radial-gradient(ellipse at 45% 80%, #9E5E24 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 75%, #2E150B 0%, transparent 48%),
+        #3D1E10;
+    }
+    /* Leopard / Editorial Dot */
+    .tex-leopard {
+      background-color: #E7D5C0;
+      background-image:
+        radial-gradient(circle at 20% 30%, #3E271E 5px, #9E6B47 6px, #9E6B47 9px, transparent 10px),
+        radial-gradient(circle at 70% 25%, #3E271E 4px, #8A5A3A 5px, #8A5A3A 8px, transparent 9px),
+        radial-gradient(circle at 45% 70%, #3E271E 6px, #9E6B47 7px, #9E6B47 11px, transparent 12px),
+        radial-gradient(circle at 82% 72%, #3E271E 4px, transparent 5px);
+      background-size: 64px 54px;
+    }
+    /* Olive Linen */
+    .tex-olive {
+      background-color: #495E4A;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 4px),
+        linear-gradient(145deg, rgba(255,255,255,0.12), rgba(0,0,0,0.18));
+    }
+    /* Tweed */
+    .tex-tweed {
+      background-color: #6B5C5E;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,245,240,0.12) 0px, rgba(255,245,240,0.12) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(35,20,25,0.18) 0px, rgba(35,20,25,0.18) 2px, transparent 2px, transparent 6px);
+    }
+    /* Velvet Burgundy */
+    .tex-velvet {
+      background:
+        radial-gradient(circle at 25% 20%, rgba(168, 56, 88, 0.7), transparent 55%),
+        linear-gradient(145deg, #6B1D34 0%, #3A0F1C 100%);
+    }
+    /* Espresso Suede */
+    .tex-espresso {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(168, 128, 96, 0.25), transparent 50%),
+        linear-gradient(155deg, #4A3428 0%, #2B1B13 100%);
+    }
+    /* Dusty Rose Silk */
+    .tex-rose {
+      background:
+        linear-gradient(125deg, #D5A3B4 0%, #B07287 48%, #8F5468 100%);
+    }
+    /* Slate Navy Herringbone */
+    .tex-navy {
+      background-color: #24354F;
+      background-image:
+        linear-gradient(135deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(255,255,255,0.06) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(0,0,0,0.1) 25%, transparent 25%);
+      background-size: 16px 16px;
+    }
+    /* Warm Amber Linen */
+    .tex-amber {
+      background:
+        linear-gradient(135deg, #D49A4C 0%, #A96F28 100%);
+    }
+    /* Charcoal Matte */
+    .tex-charcoal {
+      background:
+        radial-gradient(circle at 30% 15%, rgba(255,255,255,0.1), transparent 50%),
+        linear-gradient(160deg, #363235 0%, #1C191B 100%);
+    }
+
+    /* Travel Destination Card Art */
+    .travel-positano {
+      background: linear-gradient(180deg, #3A5E8C 0%, #C48A78 48%, #E6A972 68%, #2E647A 100%);
+    }
+    .travel-nyc {
+      background: linear-gradient(180deg, #1B273E 0%, #4A4D6D 46%, #B87D6B 72%, #1E2130 100%);
+    }
+    .travel-rio {
+      background: linear-gradient(180deg, #2C6E85 0%, #5DA29B 45%, #E3B26B 70%, #244D40 100%);
+    }
+
+    /* Toggle Switch */
+    .kd-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(120, 96, 102, 0.25);
+      transition: background 0.25s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .kd-switch.on { background: var(--accent); }
+    .kd-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kd-switch.on::after { transform: translateX(20px); }
+
+    /* Toast */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .kd-toast {
+      animation: toastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* OCR Scan Laser */
+    @keyframes scanLaser {
+      0% { top: 8%; opacity: 0.9; }
+      50% { top: 86%; opacity: 1; }
+      100% { top: 8%; opacity: 0.9; }
+    }
+    .ocr-laser {
+      animation: scanLaser 1.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileBackdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/45 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+  <!-- ============================================
+       FIXED LEFT SIDEBAR
+       ============================================ -->
+  <aside id="sidebar" class="kd-sidebar fixed lg:sticky top-0 left-0 z-50 h-screen w-[272px] shrink-0 flex flex-col justify-between p-5 -translate-x-full lg:translate-x-0 shadow-2xl lg:shadow-none">
+    <div class="flex flex-col gap-5 overflow-y-auto pr-1">
+      <!-- Brand Header -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center font-serif italic text-xl font-semibold shadow-inner">
+            N
+          </div>
+          <div>
+            <h1 class="font-serif text-xl font-semibold leading-tight tracking-wide">Nour Digitals</h1>
+            <p class="text-[11px] uppercase tracking-[0.14em]" style="color: var(--sidebar-muted)">My Personal Space</p>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg hover:bg-white/10" aria-label="Close sidebar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Quick Search Input -->
+      <div class="relative">
+        <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 opacity-60" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        <input id="globalSearch" type="text" placeholder="Search spaces..." onkeydown="if(event.key==='Enter'){handleQuickSearch(this.value)}" class="w-full pl-9 pr-8 py-2 rounded-xl text-sm bg-white/10 border border-white/15 placeholder:text-white/50 text-white focus:outline-none focus:bg-white/15 transition" />
+        <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white/15 text-white/75">Q</span>
+      </div>
+
+      <!-- Categorized Navigation -->
+      <nav class="flex flex-col gap-5 text-sm">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.16em] font-semibold px-3 mb-2" style="color: var(--sidebar-muted)">My Headquarters</p>
+          <div class="flex flex-col gap-1">
+            <button data-nav="home" onclick="navigate('home')" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition hover:bg-white/10 text-left w-full">
+              <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+              Home
+            </button>
+            <button data-nav="workspaces" onclick="navigate('workspaces')" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition hover:bg-white/10 text-left w-full">
+              <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+              Workspaces
+            </button>
+            <button data-nav="calendar" onclick="navigate('calendar')" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition hover:bg-white/10 text-left w-full">
+              <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path stroke-linecap="round" d="M8 2v4M16 2v4M3 10h18"/></svg>
+              Monthly calendar
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.16em] font-semibold px-3 mb-2" style="color: var(--sidebar-muted)">My Finances</p>
+          <button data-nav="finances" onclick="navigate('finances')" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition hover:bg-white/10 text-left w-full">
+            <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M6 12h.01M18 12h.01"/></svg>
+            Money overview
+          </button>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.16em] font-semibold px-3 mb-2" style="color: var(--sidebar-muted)">Lifestyle</p>
+          <button data-nav="travels" onclick="navigate('travels')" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition hover:bg-white/10 text-left w-full">
+            <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-.3.8 5.2 3.1L7 13l-2.5-.5-.8.8 3.2 2 2 3.2.8-.8-.5-2.5 2.2-1.6 3.1 5.2.8-.3c.5-.2.8-.6.7-1.1Z"/></svg>
+            My Travels
+          </button>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.16em] font-semibold px-3 mb-2" style="color: var(--sidebar-muted)">System</p>
+          <button data-nav="settings" onclick="navigate('settings')" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition hover:bg-white/10 text-left w-full">
+            <svg class="w-4 h-4 opacity-90" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            Settings
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Bottom Profile Pill -->
+    <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-white/20 border border-white/25 flex items-center justify-center font-serif italic text-base shrink-0">N</div>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold truncate">Nour's Studio</p>
+          <p class="text-[11px] truncate" style="color: var(--sidebar-muted)">Signature Edition</p>
+        </div>
+      </div>
+      <button onclick="navigate('settings')" class="p-1.5 rounded-lg hover:bg-white/10 transition" title="Theme Studio">
+        <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============================================
+       MAIN CONTENT AREA
+       ============================================ -->
+  <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 backdrop-blur-md border-b" style="background: var(--bg-card); border-color: var(--border-color);">
+      <button onclick="toggleSidebar(true)" class="p-2 rounded-xl" style="background: var(--bg-subtle);" aria-label="Open menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+      </button>
+      <span class="font-serif italic text-xl font-semibold">Nour Digitals</span>
+      <button onclick="navigate('settings')" class="p-2 rounded-xl" style="background: var(--bg-subtle);" aria-label="Settings">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg>
+      </button>
+    </header>
+
+    <main class="flex-1 px-4 sm:px-8 lg:px-10 py-6 lg:py-9 max-w-[1360px] w-full mx-auto">
+
+      <!-- ========================================
+           PAGE 1: HOME
+           ======================================== -->
+      <section id="page-home" class="page-view active space-y-6">
+        <!-- Editorial Header + Daily Affirmation Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7 flex flex-col justify-center">
+            <p class="text-xs uppercase tracking-[0.18em] font-semibold mb-2" style="color: var(--accent)">Wednesday, Dec 30, 2026</p>
+            <h2 class="font-serif italic text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] tracking-tight">
+              Good morning,<br/>Beautiful
+            </h2>
+            <p class="mt-3 text-sm sm:text-base max-w-md" style="color: var(--text-secondary)">
+              Your curated sanctuary for calm planning, mindful finances, and inspired living.
+            </p>
+          </div>
+          <div class="lg:col-span-5 kd-card kd-card-hover flex flex-col justify-between text-white border-0" style="background: linear-gradient(145deg, var(--sidebar-from) 0%, var(--sidebar-to) 100%);">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] uppercase tracking-[0.18em] font-semibold text-white/65">Daily Affirmation</span>
+              <span class="w-2 h-2 rounded-full bg-[#E8B8C6]"></span>
+            </div>
+            <blockquote class="font-serif italic text-2xl sm:text-[26px] leading-snug my-4 text-white/95">
+              “Elegance is not about being noticed, it is about being remembered for the peace you carry.”
+            </blockquote>
+            <div class="flex items-center justify-between text-xs text-white/70">
+              <span>— Winter Reflection</span>
+              <button onclick="showToast('Affirmation saved to your Journal')" class="underline underline-offset-4 hover:text-white transition">Save quote</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick-Action Pill Strip -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="showToast('Opening Reminders quick list')" class="kd-pill inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition hover:-translate-y-0.5" style="background: var(--bg-card); border-color: var(--border-color);">
+            <svg class="w-3.5 h-3.5" style="color: var(--accent)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            Reminders
+          </button>
+          <button onclick="showToast('New quick note created')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition hover:-translate-y-0.5" style="background: var(--bg-card); border-color: var(--border-color);">
+            <svg class="w-3.5 h-3.5" style="color: var(--sage)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            Notes
+          </button>
+          <button onclick="showToast('25-min Focus Timer ready')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition hover:-translate-y-0.5" style="background: var(--bg-card); border-color: var(--border-color);">
+            <svg class="w-3.5 h-3.5" style="color: var(--amber)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+            Focus
+          </button>
+          <button onclick="navigate('workspaces')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition hover:-translate-y-0.5" style="background: var(--bg-card); border-color: var(--border-color);">
+            <svg class="w-3.5 h-3.5" style="color: var(--accent)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+            Goals
+          </button>
+          <button onclick="document.getElementById('newTaskInput').focus()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition hover:-translate-y-0.5" style="background: var(--bg-card); border-color: var(--border-color);">
+            <svg class="w-3.5 h-3.5" style="color: var(--navy)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="m9 12 2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
+            To-do
+          </button>
+          <button onclick="navigate('calendar')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition hover:-translate-y-0.5" style="background: var(--bg-card); border-color: var(--border-color);">
+            <svg class="w-3.5 h-3.5" style="color: var(--rose)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path stroke-linecap="round" d="M8 2v4M16 2v4M3 10h18"/></svg>
+            Calendar
+          </button>
+          <button onclick="showToast('Vision board preview opened')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition hover:-translate-y-0.5" style="background: var(--bg-card); border-color: var(--border-color);">
+            <svg class="w-3.5 h-3.5" style="color: var(--amber)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="m12 3 2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4Z"/></svg>
+            Vision
+          </button>
+          <button onclick="showToast('Evening Journal entry started')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition hover:-translate-y-0.5" style="background: var(--bg-card); border-color: var(--border-color);">
+            <svg class="w-3.5 h-3.5" style="color: var(--accent)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path stroke-linecap="round" d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Journal
+          </button>
+          <button onclick="showToast('Habit check-in logged!')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border transition hover:-translate-y-0.5" style="background: var(--bg-card); border-color: var(--border-color);">
+            <svg class="w-3.5 h-3.5" style="color: var(--sage)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12Z"/></svg>
+            Habit
+          </button>
+        </div>
+
+        <!-- Two-Column Widget Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Weekly Progress / Wins -->
+          <div class="lg:col-span-5 kd-card flex flex-col justify-between gap-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-semibold">Weekly Progress</h3>
+                <p class="text-xs" style="color: var(--text-muted)">Momentum & quiet wins</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent)">+12% wk</span>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span>Personal Goals</span>
+                  <span id="pct-goals" style="color: var(--accent)">78%</span>
+                </div>
+                <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle)">
+                  <div id="bar-goals" class="kd-progress-fill h-full rounded-full" style="width: 78%; background: var(--accent)"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span>Study Streak (12 days)</span>
+                  <span id="pct-study" style="color: var(--sage)">64%</span>
+                </div>
+                <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle)">
+                  <div id="bar-study" class="kd-progress-fill h-full rounded-full" style="width: 64%; background: var(--sage)"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1.5">
+                  <span>Wellness Habits</span>
+                  <span id="pct-wellness" style="color: var(--rose)">88%</span>
+                </div>
+                <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle)">
+                  <div id="bar-wellness" class="kd-progress-fill h-full rounded-full" style="width: 88%; background: var(--rose)"></div>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="boostProgress()" class="w-full py-2.5 rounded-xl text-xs font-semibold transition border hover:opacity-90" style="background: var(--bg-subtle); border-color: var(--border-color); color: var(--text-primary)">
+              Log a Daily Win (+4%)
+            </button>
+          </div>
+
+          <!-- Today's Focus Interactive Checklist -->
+          <div class="lg:col-span-7 kd-card flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-semibold">Today's Focus</h3>
+                <p id="taskCountLabel" class="text-xs" style="color: var(--text-muted)">2 of 5 completed</p>
+              </div>
+              <span class="text-[11px] font-semibold px-3 py-1 rounded-full" style="background: var(--bg-subtle); color: var(--text-secondary)">Dec 30</span>
+            </div>
+
+            <ul id="focusTaskList" class="space-y-2.5"></ul>
+
+            <form onsubmit="addFocusTask(event)" class="flex items-center gap-2 pt-2 border-t" style="border-color: var(--border-color)">
+              <input id="newTaskInput" type="text" placeholder="Add a new priority for today..." class="flex-1 px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none transition" style="background: var(--bg-subtle); border-color: var(--border-color); color: var(--text-primary);" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white transition hover:opacity-90 shrink-0" style="background: var(--accent)">
+                + Add
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Mini Preview of My Workspaces -->
+        <div class="pt-2">
+          <div class="flex items-end justify-between mb-4">
+            <div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium">My Workspaces</h3>
+              <p class="text-xs" style="color: var(--text-muted)">Jump straight into a curated folder</p>
+            </div>
+            <button onclick="navigate('workspaces')" class="text-xs font-semibold flex items-center gap-1 hover:underline underline-offset-4" style="color: var(--accent)">
+              View all folders
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+            <div onclick="navigate('travels')" class="folder-card tex-zebra h-28 p-4 flex flex-col justify-end text-white">
+              <div class="relative z-10 bg-black/55 backdrop-blur-sm px-2.5 py-1.5 rounded-lg inline-block w-fit">
+                <p class="font-serif italic text-lg leading-none">My Travels</p>
+                <p class="text-[10px] text-white/75 mt-0.5">3 upcoming trips</p>
+              </div>
+            </div>
+            <div onclick="navigate('workspaces')" class="folder-card tex-croc h-28 p-4 flex flex-col justify-end text-white">
+              <div class="relative z-10">
+                <p class="font-serif italic text-lg leading-none">My Challenges</p>
+                <p class="text-[10px] text-white/75 mt-0.5">30-day glow up</p>
+              </div>
+            </div>
+            <div onclick="navigate('finances')" class="folder-card tex-velvet h-28 p-4 flex flex-col justify-end text-white">
+              <div class="relative z-10">
+                <p class="font-serif italic text-lg leading-none">Money Overview</p>
+                <p class="text-[10px] text-white/75 mt-0.5">Budgets & bills</p>
+              </div>
+            </div>
+            <div onclick="navigate('calendar')" class="folder-card tex-olive h-28 p-4 flex flex-col justify-end text-white">
+              <div class="relative z-10">
+                <p class="font-serif italic text-lg leading-none">January 2027</p>
+                <p class="text-[10px] text-white/75 mt-0.5">14 scheduled events</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+           PAGE 2: MY WORKSPACES
+           ======================================== -->
+      <section id="page-workspaces" class="page-view space-y-7">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] font-semibold mb-1" style="color: var(--accent)">Tactile Library</p>
+            <h2 class="font-serif italic text-4xl sm:text-5xl font-medium">My workspaces</h2>
+          </div>
+          <p class="text-sm" style="color: var(--text-secondary)">12 bespoke folders curated for every chapter of your life.</p>
+        </div>
+
+        <!-- Top Hero Row: 2 Large Luxury Folders -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          <div onclick="navigate('travels')" class="folder-card tex-zebra h-52 p-6 flex flex-col justify-between text-white">
+            <div class="flex justify-end">
+              <span class="text-[10px] uppercase tracking-widest bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-full">Lifestyle</span>
+            </div>
+            <div class="bg-black/60 backdrop-blur-md p-4 rounded-xl max-w-xs border border-white/15">
+              <h3 class="font-serif italic text-3xl leading-none">My Travels</h3>
+              <p class="text-xs text-white/80 mt-1.5">Positano, New York & Rio de Janeiro itineraries</p>
+            </div>
+          </div>
+
+          <div onclick="showToast('Opened My Challenges — 18 days active')" class="folder-card tex-croc h-52 p-6 flex flex-col justify-between text-white">
+            <div class="flex justify-end">
+              <span class="text-[10px] uppercase tracking-widest bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-full">Growth</span>
+            </div>
+            <div class="p-1">
+              <h3 class="font-serif italic text-3xl leading-none">My Challenges</h3>
+              <p class="text-xs text-white/80 mt-1.5">Pilates, reading sprint & morning digital detox</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main 5x2 Folder Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 pt-2">
+          <div onclick="navigate('home')" class="folder-card tex-tortoise h-36 p-4 flex flex-col justify-end text-white">
+            <p class="font-serif italic text-xl leading-none">Today</p>
+            <p class="text-[11px] text-white/80 mt-1">Daily sanctuary</p>
+          </div>
+          <div onclick="navigate('calendar')" class="folder-card tex-leopard h-36 p-4 flex flex-col justify-end text-[#2A1912]">
+            <div class="bg-white/75 backdrop-blur-sm rounded-lg px-2.5 py-1.5">
+              <p class="font-serif italic text-xl leading-none">Calendar</p>
+              <p class="text-[10px] text-[#5B3D30] mt-0.5">January 2027</p>
+            </div>
+          </div>
+          <div onclick="showToast('Opening Goals board')" class="folder-card tex-olive h-36 p-4 flex flex-col justify-end text-white">
+            <p class="font-serif italic text-xl leading-none">Goals</p>
+            <p class="text-[11px] text-white/80 mt-1">78% on track</p>
+          </div>
+          <div onclick="showToast('Opening Vision boards')" class="folder-card tex-tweed h-36 p-4 flex flex-col justify-end text-white">
+            <p class="font-serif italic text-xl leading-none">Vision boards</p>
+            <p class="text-[11px] text-white/80 mt-1">4 moodboards</p>
+          </div>
+          <div onclick="showToast('Opening Study overview')" class="folder-card tex-navy h-36 p-4 flex flex-col justify-end text-white">
+            <p class="font-serif italic text-xl leading-none">Study overview</p>
+            <p class="text-[11px] text-white/80 mt-1">12-day streak</p>
+          </div>
+          <div onclick="navigate('finances')" class="folder-card tex-velvet h-36 p-4 flex flex-col justify-end text-white">
+            <p class="font-serif italic text-xl leading-none">Money overview</p>
+            <p class="text-[11px] text-white/80 mt-1">$18,420 total</p>
+          </div>
+          <div onclick="showToast('Opening Mood & wellness')" class="folder-card tex-rose h-36 p-4 flex flex-col justify-end text-white">
+            <p class="font-serif italic text-xl leading-none">Mood & wellness</p>
+            <p class="text-[11px] text-white/85 mt-1">Feeling serene</p>
+          </div>
+          <div onclick="showToast('Opening Journal archive')" class="folder-card tex-espresso h-36 p-4 flex flex-col justify-end text-white">
+            <p class="font-serif italic text-xl leading-none">Journal</p>
+            <p class="text-[11px] text-white/80 mt-1">42 entries</p>
+          </div>
+          <div onclick="showToast('Opening Curated Lists')" class="folder-card tex-amber h-36 p-4 flex flex-col justify-end text-white">
+            <p class="font-serif italic text-xl leading-none">Lists</p>
+            <p class="text-[11px] text-white/85 mt-1">Books & cafés</p>
+          </div>
+          <div onclick="showToast('Inbox is calm — 3 items')" class="folder-card tex-charcoal h-36 p-4 flex flex-col justify-end text-white">
+            <p class="font-serif italic text-xl leading-none">Inbox</p>
+            <p class="text-[11px] text-white/80 mt-1">3 drafts</p>
+          </div>
+        </div>
+
+        <!-- Water Intake Tracker Widget -->
+        <div class="kd-card flex flex-col sm:flex-row items-center gap-6 justify-between">
+          <div class="flex items-center gap-6">
+            <!-- Dynamic SVG Glass Illustration -->
+            <div class="relative w-20 h-28 shrink-0">
+              <svg viewBox="0 0 80 110" class="w-full h-full drop-shadow-sm">
+                <defs>
+                  <clipPath id="glassClip">
+                    <path d="M14 14 L66 14 L58 98 Q57 102 52 102 L28 102 Q23 102 22 98 Z" />
+                  </clipPath>
+                  <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#84B6D6" />
+                    <stop offset="100%" stop-color="#4B80A8" />
+                  </linearGradient>
+                </defs>
+                <path d="M14 14 L66 14 L58 98 Q57 102 52 102 L28 102 Q23 102 22 98 Z" fill="rgba(132,182,214,0.12)" stroke="currentColor" stroke-width="2" opacity="0.35"/>
+                <g clip-path="url(#glassClip)">
+                  <rect id="waterFillRect" x="8" y="45" width="64" height="65" fill="url(#waterGrad)" style="transition: y 0.55s cubic-bezier(0.22,1,0.36,1);" />
+                  <ellipse id="waterSurface" cx="40" cy="45" rx="28" ry="4" fill="#A9D2EB" opacity="0.7" style="transition: cy 0.55s cubic-bezier(0.22,1,0.36,1);" />
+                </g>
+                <path d="M22 26 L26 88" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.16em] font-semibold" style="color: var(--accent)">Hydration Ritual</p>
+              <h3 class="font-serif text-3xl font-semibold mt-0.5"><span id="waterCount">5</span> of <span id="waterGoal">8</span> glasses</h3>
+              <p id="waterPercentText" class="text-xs mt-1" style="color: var(--text-muted)">63% of daily goal completed</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="updateWater(-1)" class="w-10 h-10 rounded-xl border text-lg font-medium flex items-center justify-center transition hover:opacity-80" style="background: var(--bg-subtle); border-color: var(--border-color)">−</button>
+            <button onclick="updateWater(1)" class="px-5 h-10 rounded-xl text-xs font-semibold text-white transition hover:opacity-90" style="background: var(--accent)">+ 1 glass</button>
+            <button onclick="changeWaterGoal()" class="px-4 h-10 rounded-xl border text-xs font-semibold transition hover:opacity-80" style="border-color: var(--border-color); color: var(--text-secondary)">Change goal</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+           PAGE 3: MONTHLY CALENDAR (January 2027)
+           ======================================== -->
+      <section id="page-calendar" class="page-view space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-3 flex-wrap">
+            <h2 id="calTitle" class="font-serif italic text-4xl sm:text-5xl font-medium">January 2027</h2>
+            <div class="flex items-center gap-1 ml-2">
+              <button onclick="shiftMonth(-1)" class="p-2 rounded-xl border transition hover:opacity-80" style="background: var(--bg-card); border-color: var(--border-color)" aria-label="Previous month">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button onclick="shiftMonth(1)" class="p-2 rounded-xl border transition hover:opacity-80" style="background: var(--bg-card); border-color: var(--border-color)" aria-label="Next month">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="m9 18 6-6-6-6"/></svg>
+              </button>
+              <button onclick="resetCalendar()" class="px-3.5 py-2 rounded-xl border text-xs font-semibold ml-1 transition hover:opacity-80" style="background: var(--bg-card); border-color: var(--border-color)">Today</button>
+            </div>
+          </div>
+
+          <div class="inline-flex p-1 rounded-xl border self-start" style="background: var(--bg-card); border-color: var(--border-color)">
+            <button id="viewMonthBtn" onclick="setCalendarView('month')" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-white transition" style="background: var(--accent)">Month</button>
+            <button id="viewAgendaBtn" onclick="setCalendarView('agenda')" class="px-4 py-1.5 rounded-lg text-xs font-semibold transition" style="color: var(--text-secondary)">Agenda</button>
+          </div>
+        </div>
+
+        <!-- Month Grid Container -->
+        <div id="calendarMonthWrap" class="kd-card p-3 sm:p-5 overflow-x-auto">
+          <div class="min-w-[680px]">
+            <div class="grid grid-cols-7 text-center text-[11px] uppercase tracking-[0.14em] font-semibold pb-3 border-b" style="color: var(--text-muted); border-color: var(--border-color)">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div id="calendarGrid" class="grid grid-cols-7 gap-2 pt-3"></div>
+          </div>
+        </div>
+
+        <!-- Agenda View Container -->
+        <div id="calendarAgendaWrap" class="hidden kd-card space-y-3"></div>
+      </section>
+
+      <!-- ========================================
+           PAGE 4: MY FINANCES (MONEY OVERVIEW)
+           ======================================== -->
+      <section id="page-finances" class="page-view space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] font-semibold mb-1" style="color: var(--accent)">Wealth & Clarity</p>
+            <h2 class="font-serif italic text-4xl sm:text-5xl font-medium">Money overview</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="openReceiptModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition hover:-translate-y-0.5" style="background: var(--bg-card); border-color: var(--border-color)">
+              <svg class="w-4 h-4" style="color: var(--accent)" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path stroke-linecap="round" d="M7 12h10"/></svg>
+              Scan a receipt
+            </button>
+            <button onclick="addQuickExpense()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-white transition hover:opacity-90" style="background: var(--accent)">
+              + Add expense
+            </button>
+          </div>
+        </div>
+
+        <!-- Top KPI Row: Net Worth Sparkline + Spending Donut -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 kd-card flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-xs font-medium" style="color: var(--text-muted)">Total Balance & Net Worth</p>
+                <h3 id="totalBalanceVal" class="font-serif text-4xl sm:text-5xl font-semibold mt-1">$18,420.50</h3>
+              </div>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full" style="background: rgba(74,107,83,0.14); color: var(--sage)">↑ +8.4% this month</span>
+            </div>
+            <!-- Interactive SVG Sparkline / Area Chart -->
+            <div class="w-full h-36 pt-2">
+              <svg viewBox="0 0 500 120" class="w-full h-full overflow-visible" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6B1D34" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#6B1D34" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0,96 C60,92 90,74 150,78 C210,82 250,48 310,52 C370,56 420,24 500,16 L500,120 L0,120 Z" fill="url(#sparkFill)" />
+                <path d="M0,96 C60,92 90,74 150,78 C210,82 250,48 310,52 C370,56 420,24 500,16" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="500" cy="16" r="5" fill="var(--accent)" stroke="#fff" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="flex justify-between text-[11px]" style="color: var(--text-muted)">
+              <span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+            </div>
+          </div>
+
+          <!-- Spending Breakdown Donut -->
+          <div class="lg:col-span-5 kd-card flex flex-col justify-between gap-4">
+            <h3 class="font-serif text-2xl font-semibold">Spending Breakdown</h3>
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+              <div class="relative w-36 h-36 shrink-0">
+                <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="var(--bg-subtle)" stroke-width="14"/>
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#6B1D34" stroke-width="14" stroke-dasharray="104 289" stroke-dashoffset="0"/>
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#4A6B53" stroke-width="14" stroke-dasharray="62 289" stroke-dashoffset="-104"/>
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#C88A3B" stroke-width="14" stroke-dasharray="48 289" stroke-dashoffset="-166"/>
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#C48B9F" stroke-width="14" stroke-dasharray="42 289" stroke-dashoffset="-214"/>
+                  <circle cx="60" cy="60" r="46" fill="none" stroke="#263B59" stroke-width="14" stroke-dasharray="33 289" stroke-dashoffset="-256"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="text-[10px] uppercase tracking-wider" style="color: var(--text-muted)">Spent</span>
+                  <span class="font-serif text-xl font-bold">$2,840</span>
+                </div>
+              </div>
+              <div class="space-y-2 text-xs w-full">
+                <div class="flex justify-between"><span class="flex items-center gap-2"><i class="w-2.5 h-2.5 rounded-full bg-[#6B1D34] inline-block"></i>Housing</span><span class="font-semibold">36%</span></div>
+                <div class="flex justify-between"><span class="flex items-center gap-2"><i class="w-2.5 h-2.5 rounded-full bg-[#4A6B53] inline-block"></i>Food & Dining</span><span class="font-semibold">21%</span></div>
+                <div class="flex justify-between"><span class="flex items-center gap-2"><i class="w-2.5 h-2.5 rounded-full bg-[#C88A3B] inline-block"></i>Travel</span><span class="font-semibold">17%</span></div>
+                <div class="flex justify-between"><span class="flex items-center gap-2"><i class="w-2.5 h-2.5 rounded-full bg-[#C48B9F] inline-block"></i>Shopping</span><span class="font-semibold">15%</span></div>
+                <div class="flex justify-between"><span class="flex items-center gap-2"><i class="w-2.5 h-2.5 rounded-full bg-[#263B59] inline-block"></i>Wellness</span><span class="font-semibold">11%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower Dashboard Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Recent Expenses -->
+          <div class="lg:col-span-6 kd-card space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-2xl font-semibold">Recent Expenses</h3>
+              <button onclick="openReceiptModal()" class="text-xs font-semibold hover:underline underline-offset-4" style="color: var(--accent)">Scan receipt</button>
+            </div>
+            <div id="expensesList" class="divide-y" style="border-color: var(--border-color)"></div>
+          </div>
+
+          <!-- Upcoming Bills -->
+          <div class="lg:col-span-6 kd-card space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif text-2xl font-semibold">Upcoming Bills</h3>
+              <button onclick="addBill()" class="text-xs font-semibold hover:underline underline-offset-4" style="color: var(--accent)">+ Add bill</button>
+            </div>
+            <div id="billsList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Savings Goals -->
+          <div class="lg:col-span-7 kd-card space-y-4">
+            <h3 class="font-serif text-2xl font-semibold">Savings Goals</h3>
+            <div id="savingsGoalsList" class="space-y-4"></div>
+          </div>
+
+          <!-- Debts Tracker -->
+          <div class="lg:col-span-5 kd-card flex flex-col justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.16em] font-semibold" style="color: var(--amber)">Debts Tracker</p>
+              <h3 class="font-serif text-2xl font-semibold mt-1">Payoff Progress</h3>
+              <p class="text-xs mt-1" style="color: var(--text-muted)">Student Studio Loan • 3.8% APR</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-2">
+                <span>$4,200 remaining</span>
+                <span style="color: var(--sage)">65% paid off</span>
+              </div>
+              <div class="h-3 rounded-full overflow-hidden" style="background: var(--bg-subtle)">
+                <div class="h-full rounded-full" style="width: 65%; background: linear-gradient(90deg, var(--accent), var(--sage))"></div>
+              </div>
+            </div>
+            <button onclick="showToast('Extra $150 payment scheduled for Jan 5')" class="w-full py-2.5 rounded-xl text-xs font-semibold border transition hover:opacity-85" style="background: var(--bg-subtle); border-color: var(--border-color)">Schedule Extra Payment</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================
+           PAGE 5: MY TRAVELS (LIFESTYLE)
+           ======================================== -->
+      <section id="page-travels" class="page-view space-y-7">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] font-semibold mb-1" style="color: var(--accent)">Curated Journeys</p>
+            <h2 class="font-serif italic text-4xl sm:text-5xl font-medium">Upcoming trips</h2>
+          </div>
+          <p class="text-sm" style="color: var(--text-secondary)">Dream itineraries & cherished stamps.</p>
+        </div>
+
+        <!-- 3 Tall Editorial Destination Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Positano -->
+          <div onclick="showToast('Opening Positano coastal itinerary')" class="group relative h-[360px] rounded-3xl overflow-hidden cursor-pointer shadow-lg">
+            <div class="travel-positano absolute inset-0 transition-transform duration-700 group-hover:scale-105"></div>
+            <svg viewBox="0 0 320 180" class="absolute bottom-14 left-0 w-full opacity-35" preserveAspectRatio="none">
+              <path d="M0,130 Q80,60 170,115 T320,85 L320,180 L0,180 Z" fill="#2A1C19"/>
+              <path d="M0,150 Q110,95 210,140 T320,120 L320,180 L0,180 Z" fill="#181214"/>
+            </svg>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-[#2B1219] shadow">In 14 days</span>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <p class="text-[11px] uppercase tracking-[0.18em] text-white/75">Italy • Amalfi Coast</p>
+              <h3 class="font-serif italic text-4xl leading-none mt-1">Positano</h3>
+              <p class="text-xs text-white/80 mt-2">Jan 13 – Jan 19, 2027 • 6 nights</p>
+            </div>
+          </div>
+
+          <!-- New York -->
+          <div onclick="showToast('Opening New York winter edit')" class="group relative h-[360px] rounded-3xl overflow-hidden cursor-pointer shadow-lg">
+            <div class="travel-nyc absolute inset-0 transition-transform duration-700 group-hover:scale-105"></div>
+            <svg viewBox="0 0 320 180" class="absolute bottom-12 left-0 w-full opacity-40" preserveAspectRatio="none">
+              <rect x="20" y="70" width="26" height="110" fill="#0F1420"/>
+              <rect x="52" y="45" width="32" height="135" fill="#161D2E"/>
+              <rect x="92" y="85" width="24" height="95" fill="#0F1420"/>
+              <rect x="124" y="25" width="28" height="155" fill="#1B2336"/>
+              <rect x="160" y="60" width="36" height="120" fill="#0F1420"/>
+              <rect x="206" y="40" width="26" height="140" fill="#161D2E"/>
+              <rect x="242" y="75" width="44" height="105" fill="#0F1420"/>
+            </svg>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-[#142033] shadow">In 48 days</span>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <p class="text-[11px] uppercase tracking-[0.18em] text-white/75">United States • SoHo</p>
+              <h3 class="font-serif italic text-4xl leading-none mt-1">New York</h3>
+              <p class="text-xs text-white/80 mt-2">Feb 16 – Feb 22, 2027 • 6 nights</p>
+            </div>
+          </div>
+
+          <!-- Rio de Janeiro -->
+          <div onclick="showToast('Opening Rio de Janeiro itinerary')" class="group relative h-[360px] rounded-3xl overflow-hidden cursor-pointer shadow-lg">
+            <div class="travel-rio absolute inset-0 transition-transform duration-700 group-hover:scale-105"></div>
+            <svg viewBox="0 0 320 180" class="absolute bottom-14 left-0 w-full opacity-35" preserveAspectRatio="none">
+              <path d="M0,160 Q70,40 135,120 Q200,55 265,130 L320,105 L320,180 L0,180 Z" fill="#162E26"/>
+            </svg>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-[#1B2920] shadow">In 92 days</span>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <p class="text-[11px] uppercase tracking-[0.18em] text-white/75">Brazil • Ipanema</p>
+              <h3 class="font-serif italic text-4xl leading-none mt-1">Rio de Janeiro</h3>
+              <p class="text-xs text-white/80 mt-2">Apr 1 – Apr 9, 2027 • 8 nights</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Lower Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 kd-card space-y-4">
+            <h3 class="font-serif text-2xl font-semibold">Where I am going</h3>
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between p-3 rounded-xl" style="background: var(--bg-subtle)">
+                <div><p class="font-semibold">Boutique Villa Stay — Positano</p><p class="text-xs" style="color: var(--text-muted)">Flight AZ-1204 confirmed</p></div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent)">Jan 13</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-xl" style="background: var(--bg-subtle)">
+                <div><p class="font-semibold">Gallery Weekend — SoHo, NYC</p><p class="text-xs" style="color: var(--text-muted)">Hotel reservation pending</p></div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--bg-card); color: var(--text-secondary)">Feb 16</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-xl" style="background: var(--bg-subtle)">
+                <div><p class="font-semibold">Coastal Escape — Rio de Janeiro</p><p class="text-xs" style="color: var(--text-muted)">Drafting beach club list</p></div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full" style="background: var(--bg-card); color: var(--text-secondary)">Apr 1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 kd-card space-y-4">
+            <h3 class="font-serif text-2xl font-semibold">Where I have been</h3>
+            <p class="text-xs" style="color: var(--text-muted)">11 countries • 24 stamped cities</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border" style="background: var(--bg-subtle); border-color: var(--border-color)">Paris, France</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border" style="background: var(--bg-subtle); border-color: var(--border-color)">Kyoto, Japan</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border" style="background: var(--bg-subtle); border-color: var(--border-color)">Tunis, Tunisia</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border" style="background: var(--bg-subtle); border-color: var(--border-color)">Lisbon, Portugal</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border" style="background: var(--bg-subtle); border-color: var(--border-color)">Florence, Italy</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border" style="background: var(--bg-subtle); border-color: var(--border-color)">Marrakech, Morocco</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-medium border" style="background: var(--bg-subtle); border-color: var(--border-color)">Vienna, Austria</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Travel Bucket List -->
+        <div class="kd-card space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-semibold">Travel Bucket List</h3>
+            <span class="text-xs" style="color: var(--text-muted)">Dream destinations</span>
+          </div>
+          <ul id="bucketList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></ul>
+          <form onsubmit="addBucketPlace(event)" class="flex gap-2 pt-2 border-t" style="border-color: var(--border-color)">
+            <input id="bucketInput" type="text" placeholder="Add a dream destination..." class="flex-1 px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none" style="background: var(--bg-subtle); border-color: var(--border-color); color: var(--text-primary);" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-white transition hover:opacity-90 shrink-0" style="background: var(--accent)">+ Add a place</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========================================
+           PAGE 6: SETTINGS (LIVE THEME STUDIO)
+           ======================================== -->
+      <section id="page-settings" class="page-view space-y-7">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] font-semibold mb-1" style="color: var(--accent)">Personalization Studio</p>
+          <h2 class="font-serif italic text-4xl sm:text-5xl font-medium">Settings</h2>
+          <p class="text-sm mt-1" style="color: var(--text-secondary)">Instantly tailor your entire Life OS palette, texture, and motion.</p>
+        </div>
+
+        <!-- Themes Grid -->
+        <div class="kd-card space-y-4">
+          <h3 class="font-serif text-2xl font-semibold">Color Themes</h3>
+          <div id="themesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left Accent Colour Swatches -->
+          <div class="lg:col-span-6 kd-card space-y-4">
+            <h3 class="font-serif text-2xl font-semibold">Left Accent Colour</h3>
+            <p class="text-xs" style="color: var(--text-muted)">Choose a custom accent swatch for buttons, highlights, and bars.</p>
+            <div id="swatchRow" class="flex flex-wrap gap-3 pt-1"></div>
+          </div>
+
+          <!-- Glass & Motion Toggles -->
+          <div class="lg:col-span-6 kd-card space-y-4">
+            <h3 class="font-serif text-2xl font-semibold">Glass & Motion</h3>
+            <div class="space-y-3.5 text-sm">
+              <div class="flex items-center justify-between">
+                <div><p class="font-medium">Dark Mode</p><p class="text-xs" style="color: var(--text-muted)">Deep obsidian evening canvas</p></div>
+                <button id="toggleDark" onclick="toggleFlag('dark')" class="kd-switch" aria-label="Toggle Dark Mode"></button>
+              </div>
+              <div class="flex items-center justify-between">
+                <div><p class="font-medium">Glass effect on cards</p><p class="text-xs" style="color: var(--text-muted)">Translucent frosted backdrop blur</p></div>
+                <button id="toggleGlass" onclick="toggleFlag('glass')" class="kd-switch on" aria-label="Toggle Glass"></button>
+              </div>
+              <div class="flex items-center justify-between">
+                <div><p class="font-medium">Subtle borders on cards</p><p class="text-xs" style="color: var(--text-muted)">Delicate 1px editorial hairlines</p></div>
+                <button id="toggleBorders" onclick="toggleFlag('borders')" class="kd-switch on" aria-label="Toggle Borders"></button>
+              </div>
+              <div class="flex items-center justify-between">
+                <div><p class="font-medium">Animated page transitions</p><p class="text-xs" style="color: var(--text-muted)">Smooth lift & fade motion</p></div>
+                <button id="toggleMotion" onclick="toggleFlag('motion')" class="kd-switch on" aria-label="Toggle Motion"></button>
+              </div>
+              <div class="flex items-center justify-between">
+                <div><p class="font-medium">Compact density</p><p class="text-xs" style="color: var(--text-muted)">Tighter card padding</p></div>
+                <button id="toggleCompact" onclick="toggleFlag('compact')" class="kd-switch" aria-label="Toggle Compact"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================================
+       MODAL: ADD CALENDAR EVENT
+       ============================================ -->
+  <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="kd-card w-full max-w-md space-y-4 shadow-2xl" style="background: var(--bg-card-solid)">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider font-semibold" style="color: var(--accent)">New Calendar Event</p>
+          <h3 id="eventModalDateLabel" class="font-serif text-2xl font-semibold">January 12, 2027</h3>
+        </div>
+        <button onclick="closeEventModal()" class="p-1.5 rounded-lg hover:opacity-70">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <input id="eventTitleInput" type="text" placeholder="Event title (e.g. Pilates, Client Brunch)" class="w-full px-3.5 py-2.5 rounded-xl text-sm border focus:outline-none" style="background: var(--bg-subtle); border-color: var(--border-color); color: var(--text-primary)" />
+        <div>
+          <p class="text-xs font-medium mb-2" style="color: var(--text-secondary)">Label Color</p>
+          <div class="flex gap-2.5">
+            <button type="button" onclick="selectEventColor('#6B1D34')" class="ev-color w-7 h-7 rounded-full ring-2 ring-offset-2" style="background:#6B1D34"></button>
+            <button type="button" onclick="selectEventColor('#4A6B53')" class="ev-color w-7 h-7 rounded-full" style="background:#4A6B53"></button>
+            <button type="button" onclick="selectEventColor('#C88A3B')" class="ev-color w-7 h-7 rounded-full" style="background:#C88A3B"></button>
+            <button type="button" onclick="selectEventColor('#C48B9F')" class="ev-color w-7 h-7 rounded-full" style="background:#C48B9F"></button>
+            <button type="button" onclick="selectEventColor('#263B59')" class="ev-color w-7 h-7 rounded-full" style="background:#263B59"></button>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeEventModal()" class="px-4 py-2 rounded-xl text-xs font-semibold border" style="border-color: var(--border-color)">Cancel</button>
+        <button onclick="saveCalendarEvent()" class="px-5 py-2 rounded-xl text-xs font-semibold text-white" style="background: var(--accent)">Save Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       MODAL: SCAN A RECEIPT (SIGNATURE INTERACTION)
+       ============================================ -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-md">
+    <div class="kd-card w-full max-w-md space-y-5 shadow-2xl" style="background: var(--bg-card-solid)">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.16em] font-semibold" style="color: var(--accent)">Smart OCR Capture</p>
+          <h3 class="font-serif italic text-3xl font-medium">Scan a receipt</h3>
+        </div>
+        <button onclick="closeReceiptModal()" class="p-1.5 rounded-lg hover:opacity-70">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Dashed Dropzone -->
+      <label for="receiptFileInput" class="relative block rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition hover:opacity-90 overflow-hidden" style="border-color: var(--accent); background: var(--bg-subtle)">
+        <input id="receiptFileInput" type="file" accept="image/*" class="hidden" onchange="simulateOCR(event)" />
+        <div id="ocrIdleState" class="flex flex-col items-center gap-2.5">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white" style="background: var(--accent)">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <p class="text-sm font-semibold">Take or choose a photo</p>
+          <p class="text-xs" style="color: var(--text-muted)">PNG, JPG or HEIC • instant total detection</p>
+        </div>
+        <div id="ocrScanningState" class="hidden relative py-6">
+          <div class="ocr-laser absolute left-4 right-4 h-0.5 shadow-lg" style="background: var(--accent)"></div>
+          <p class="text-sm font-semibold" style="color: var(--accent)">Reading receipt totals...</p>
+          <p id="ocrResultText" class="text-xs mt-1.5" style="color: var(--text-secondary)">Analyzing merchant & date</p>
+        </div>
+      </label>
+
+      <!-- Tip Banner -->
+      <div class="flex items-start gap-2.5 p-3 rounded-xl text-xs" style="background: var(--accent-soft); color: var(--text-primary)">
+        <svg class="w-4 h-4 shrink-0 mt-0.5" style="color: var(--accent)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8h.01M12 12v4"/></svg>
+        <p>Lay the receipt flat in soft daylight for the crispest automatic extraction.</p>
+      </div>
+
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeReceiptModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold border" style="border-color: var(--border-color)">Cancel</button>
+        <button onclick="saveScannedExpense()" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-white transition hover:opacity-90" style="background: var(--accent)">Save Expense</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // ============================================
+    // APP STATE & INITIAL DATA
+    // ============================================
+    const state = {
+      currentPage: 'home',
+      waterCount: 5,
+      waterGoal: 8,
+      progress: { goals: 78, study: 64, wellness: 88 },
+      tasks: [
+        { id: 1, text: 'Review January 2027 editorial calendar', done: true },
+        { id: 2, text: 'Transfer $250 to Positano Travel Fund', done: true },
+        { id: 3, text: 'Morning Pilates & matcha ritual', done: false },
+        { id: 4, text: 'Scan café & studio receipts', done: false },
+        { id: 5, text: 'Draft evening gratitude reflection', done: false },
+      ],
+      bucketList: [
+        { id: 1, text: 'Santorini, Greece — sunset cliffside', done: false },
+        { id: 2, text: 'Lake Como, Italy — wooden boat day', done: false },
+        { id: 3, text: 'Copenhagen, Denmark — bakery tour', done: true },
+        { id: 4, text: 'St. Barts — winter wellness retreat', done: false },
+      ],
+      expenses: [
+        { title: 'Maison Rose Café', cat: 'Food & Dining', date: 'Dec 29', amount: 28.50, color: '#4A6B53' },
+        { title: 'Pilates Reformer Studio', cat: 'Wellness', date: 'Dec 28', amount: 45.00, color: '#263B59' },
+        { title: 'Silk Scarf Boutique', cat: 'Shopping', date: 'Dec 26', amount: 112.00, color: '#C48B9F' },
+        { title: 'Amalfi Flight Deposit', cat: 'Travel', date: 'Dec 24', amount: 340.00, color: '#C88A3B' },
+      ],
+      bills: [
+        { title: 'Studio Apartment Rent', due: 'Jan 01', amount: 1020, paid: true },
+        { title: 'Fiber Internet', due: 'Jan 04', amount: 55, paid: false },
+        { title: 'Music & Cloud Suite', due: 'Jan 09', amount: 24, paid: false },
+      ],
+      savings: [
+        { name: 'Travel Fund (Positano)', current: 2400, goal: 3200, color: '#6B1D34' },
+        { name: 'Emergency Reserve', current: 8500, goal: 10000, color: '#4A6B53' },
+        { name: 'New MacBook Pro', current: 1150, goal: 2200, color: '#C88A3B' },
+      ],
+      calYear: 2027,
+      calMonth: 0, // January
+      calView: 'month',
+      selectedDay: 1,
+      selectedEventColor: '#6B1D34',
+      events: {
+        '2027-0-4': [{ title: 'Pilates Class', color: '#4A6B53' }],
+        '2027-0-7': [{ title: 'Design Sprint', color: '#6B1D34' }, { title: 'Dinner w/ Mia', color: '#C48B9F' }],
+        '2027-0-13': [{ title: 'Flight to Positano', color: '#C88A3B' }],
+        '2027-0-14': [{ title: 'Villa Check-in', color: '#C88A3B' }, { title: 'Sunset Aperitivo', color: '#6B1D34' }, { title: 'Beach Walk', color: '#4A6B53' }],
+        '2027-0-21': [{ title: 'Monthly Budget Review', color: '#263B59' }],
+        '2027-0-26': [{ title: 'Book Club Evening', color: '#C48B9F' }],
+      },
+      scannedReady: false,
+    };
+
+    const THEMES = [
+      { id: 'burgundy', name: 'Signature Burgundy', side: '#4A1525', bg: '#FAF5F3', accent: '#6B1D34' },
+      { id: 'navy', name: 'Midnight Navy', side: '#1A2740', bg: '#F3F6FA', accent: '#263B59' },
+      { id: 'sage', name: 'Sage Green', side: '#2F4538', bg: '#F4F6F3', accent: '#4A6B53' },
+      { id: 'espresso', name: 'Warm Espresso', side: '#38261E', bg: '#F8F4F0', accent: '#6E4735' },
+      { id: 'plum', name: 'Soft Plum', side: '#3D243C', bg: '#F7F3F7', accent: '#6D3B6B' },
+      { id: 'blush', name: 'Blush & Silk', side: '#7D4E5D', bg: '#FCF5F7', accent: '#9E5E72' },
+    ];
+
+    const SWATCHES = [
+      '#6B1D34', '#4A1525', '#263B59', '#4A6B53', '#6E4735',
+      '#6D3B6B', '#9E5E72', '#C88A3B', '#C48B9F', '#2E2A2B'
+    ];
+
+    // ============================================
+    // NAVIGATION & DRAWER
+    // ============================================
+    function navigate(page) {
+      state.currentPage = page;
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`page-${page}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === page) {
+          btn.style.background = 'var(--sidebar-active)';
+        } else {
+          btn.style.background = 'transparent';
+        }
+      });
+      toggleSidebar(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('mobileBackdrop');
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function handleQuickSearch(val) {
+      const q = val.trim().toLowerCase();
+      if (!q) return;
+      if (q.includes('cal')) navigate('calendar');
+      else if (q.includes('mon') || q.includes('fin') || q.includes('rec')) navigate('finances');
+      else if (q.includes('trav') || q.includes('trip')) navigate('travels');
+      else if (q.includes('set') || q.includes('theme')) navigate('settings');
+      else if (q.includes('work') || q.includes('fol')) navigate('workspaces');
+      else showToast(`Searching for "${val}"...`);
+    }
+
+    // ============================================
+    // TOAST NOTIFICATIONS
+    // ============================================
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'kd-toast pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold text-white shadow-xl flex items-center gap-2';
+      el.style.background = 'linear-gradient(135deg, var(--sidebar-from), var(--sidebar-to))';
+      el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white/80"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2600);
+    }
+
+    // ============================================
+    // HOME: TASKS & PROGRESS
+    // ============================================
+    function renderTasks() {
+      const list = document.getElementById('focusTaskList');
+      list.innerHTML = state.tasks.map(t => `
+        <li onclick="toggleTask(${t.id})" class="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition hover:opacity-90 border" style="background: var(--bg-subtle); border-color: ${t.done ? 'transparent' : 'var(--border-color)'}">
+          <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition" style="background: ${t.done ? 'var(--accent)' : 'transparent'}; border: 1.5px solid ${t.done ? 'var(--accent)' : 'var(--text-muted)'}">
+            ${t.done ? '<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></svg>' : ''}
+          </span>
+          <span class="text-sm flex-1 ${t.done ? 'line-through opacity-55' : ''}">${t.text}</span>
+        </li>
+      `).join('');
+      const doneCount = state.tasks.filter(t => t.done).length;
+      document.getElementById('taskCountLabel').textContent = `${doneCount} of ${state.tasks.length} completed`;
+    }
+
+    function toggleTask(id) {
+      const task = state.tasks.find(t => t.id === id);
+      if (task) task.done = !task.done;
+      renderTasks();
+    }
+
+    function addFocusTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('newTaskInput');
+      const text = input.value.trim();
+      if (!text) return;
+      state.tasks.push({ id: Date.now(), text, done: false });
+      input.value = '';
+      renderTasks();
+      showToast('Added to Today’s Focus');
+    }
+
+    function boostProgress() {
+      ['goals', 'study', 'wellness'].forEach(k => {
+        state.progress[k] = Math.min(100, state.progress[k] + 4);
+        document.getElementById(`bar-${k}`).style.width = state.progress[k] + '%';
+        document.getElementById(`pct-${k}`).textContent = state.progress[k] + '%';
+      });
+      showToast('Daily win logged — momentum updated!');
+    }
+
+    // ============================================
+    // WORKSPACES: WATER TRACKER
+    // ============================================
+    function renderWater() {
+      const ratio = Math.min(1, state.waterCount / state.waterGoal);
+      const y = 98 - ratio * 78;
+      document.getElementById('waterFillRect').setAttribute('y', y);
+      document.getElementById('waterSurface').setAttribute('cy', y);
+      document.getElementById('waterCount').textContent = state.waterCount;
+      document.getElementById('waterGoal').textContent = state.waterGoal;
+      document.getElementById('waterPercentText').textContent = `${Math.round(ratio * 100)}% of daily goal completed`;
+    }
+
+    function updateWater(delta) {
+      state.waterCount = Math.max(0, state.waterCount + delta);
+      renderWater();
+      if (delta > 0) showToast(`Logged glass #${state.waterCount} — stay radiant!`);
+    }
+
+    function changeWaterGoal() {
+      state.waterGoal = state.waterGoal === 8 ? 10 : state.waterGoal === 10 ? 6 : 8;
+      renderWater();
+      showToast(`Daily hydration goal set to ${state.waterGoal} glasses`);
+    }
+
+    // ============================================
+    // CALENDAR (JAN 2027)
+    // ============================================
+    const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+    function renderCalendar() {
+      const y = state.calYear, m = state.calMonth;
+      document.getElementById('calTitle').textContent = `${MONTH_NAMES[m]} ${y}`;
+
+      const firstDay = new Date(y, m, 1).getDay();
+      const startOffset = (firstDay + 6) % 7; // Mon = 0
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+      const grid = document.getElementById('calendarGrid');
+      let html = '';
+      for (let i = 0; i < startOffset; i++) {
+        html += `<div class="min-h-[92px] rounded-xl p-2 opacity-30" style="background: var(--bg-subtle)"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${y}-${m}-${d}`;
+        const evs = state.events[key] || [];
+        const visible = evs.slice(0, 2);
+        const extra = evs.length - visible.length;
+        const isToday = new Date(y, m, d).toDateString() === new Date().toDateString();
+
+        html += `
+          <div onclick="openEventModal(${d})" class="min-h-[92px] rounded-xl p-2 border cursor-pointer transition hover:-translate-y-0.5 flex flex-col gap-1" style="background: ${isToday ? 'var(--accent-soft)' : 'var(--bg-subtle)'}; border-color: ${isToday ? 'var(--accent)' : 'var(--border-color)'}">
+            <span class="text-xs font-semibold ${isToday ? 'w-6 h-6 rounded-full text-white flex items-center justify-center' : ''}" style="${isToday ? 'background: var(--accent)' : ''}">${d}</span>
+            <div class="space-y-1">
+              ${visible.map(ev => `<div class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md text-white truncate" style="background: ${ev.color}">${ev.title}</div>`).join('')}
+              ${extra > 0 ? `<div class="text-[10px] font-semibold pl-1" style="color: var(--text-muted)">+${extra} more</div>` : ''}
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+
+      // Render Agenda View
+      const agenda = document.getElementById('calendarAgendaWrap');
+      const allKeys = Object.keys(state.events).filter(k => k.startsWith(`${y}-${m}-`)).sort((a,b) => Number(a.split('-')[2]) - Number(b.split('-')[2]));
+      if (!allKeys.length) {
+        agenda.innerHTML = `<p class="text-sm text-center py-6" style="color: var(--text-muted)">No events scheduled for ${MONTH_NAMES[m]} yet. Switch to Month view to click any day.</p>`;
+      } else {
+        agenda.innerHTML = allKeys.map(k => {
+          const day = k.split('-')[2];
+          return `
+            <div class="flex items-start gap-4 p-3 rounded-xl" style="background: var(--bg-subtle)">
+              <div class="w-12 text-center shrink-0">
+                <p class="text-[10px] uppercase font-semibold" style="color: var(--text-muted)">${MONTH_NAMES[m].slice(0,3)}</p>
+                <p class="font-serif text-2xl font-semibold leading-none">${day}</p>
+              </div>
+              <div class="flex flex-wrap gap-2 flex-1">
+                ${state.events[k].map(ev => `<span class="text-xs font-semibold px-3 py-1.5 rounded-full text-white" style="background:${ev.color}">${ev.title}</span>`).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function shiftMonth(delta) {
+      state.calMonth += delta;
+      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+      renderCalendar();
+    }
+
+    function resetCalendar() {
+      state.calYear = new Date().getFullYear(); state.calMonth = new Date().getMonth();
+      renderCalendar();
+      showToast('Returned to today');
+    }
+
+    function setCalendarView(v) {
+      state.calView = v;
+      document.getElementById('calendarMonthWrap').classList.toggle('hidden', v !== 'month');
+      document.getElementById('calendarAgendaWrap').classList.toggle('hidden', v !== 'agenda');
+      const mBtn = document.getElementById('viewMonthBtn');
+      const aBtn = document.getElementById('viewAgendaBtn');
+      if (v === 'month') {
+        mBtn.style.background = 'var(--accent)'; mBtn.style.color = '#fff';
+        aBtn.style.background = 'transparent'; aBtn.style.color = 'var(--text-secondary)';
+      } else {
+        aBtn.style.background = 'var(--accent)'; aBtn.style.color = '#fff';
+        mBtn.style.background = 'transparent'; mBtn.style.color = 'var(--text-secondary)';
+      }
+    }
+
+    function openEventModal(day) {
+      state.selectedDay = day;
+      document.getElementById('eventModalDateLabel').textContent = `${MONTH_NAMES[state.calMonth]} ${day}, ${state.calYear}`;
+      document.getElementById('eventTitleInput').value = '';
+      const modal = document.getElementById('eventModal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+
+    function closeEventModal() {
+      const modal = document.getElementById('eventModal');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+    }
+
+    function selectEventColor(c) {
+      state.selectedEventColor = c;
+      document.querySelectorAll('.ev-color').forEach(b => b.classList.remove('ring-2', 'ring-offset-2'));
+      event.currentTarget.classList.add('ring-2', 'ring-offset-2');
+    }
+
+    function saveCalendarEvent() {
+      const title = document.getElementById('eventTitleInput').value.trim();
+      if (!title) return;
+      const key = `${state.calYear}-${state.calMonth}-${state.selectedDay}`;
+      if (!state.events[key]) state.events[key] = [];
+      state.events[key].push({ title, color: state.selectedEventColor });
+      closeEventModal();
+      renderCalendar();
+      showToast(`Added "${title}" to ${MONTH_NAMES[state.calMonth]} ${state.selectedDay}`);
+    }
+
+    // ============================================
+    // FINANCES & RECEIPT SCANNER
+    // ============================================
+    function renderFinances() {
+      document.getElementById('expensesList').innerHTML = state.expenses.map(e => `
+        <div class="flex items-center justify-between py-3">
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: ${e.color}"></span>
+            <div>
+              <p class="text-sm font-semibold">${e.title}</p>
+              <p class="text-[11px]" style="color: var(--text-muted)">${e.cat} • ${e.date}</p>
+            </div>
+          </div>
+          <span class="text-sm font-semibold">−$${e.amount.toFixed(2)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('billsList').innerHTML = state.bills.map((b, i) => `
+        <div onclick="toggleBill(${i})" class="flex items-center justify-between p-3 rounded-xl cursor-pointer transition hover:opacity-90" style="background: var(--bg-subtle)">
+          <div>
+            <p class="text-sm font-semibold ${b.paid ? 'line-through opacity-55' : ''}">${b.title}</p>
+            <p class="text-[11px]" style="color: var(--text-muted)">Due ${b.due} • $${b.amount}</p>
+          </div>
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full" style="background: ${b.paid ? 'rgba(74,107,83,0.16)' : 'var(--accent-soft)'}; color: ${b.paid ? 'var(--sage)' : 'var(--accent)'}">
+            ${b.paid ? 'Paid' : 'Mark paid'}
+          </span>
+        </div>
+      `).join('');
+
+      document.getElementById('savingsGoalsList').innerHTML = state.savings.map((s, i) => {
+        const pct = Math.min(100, Math.round((s.current / s.goal) * 100));
+        return `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span>${s.name}</span>
+              <div class="flex items-center gap-3">
+                <span style="color: var(--text-muted)">$${s.current.toLocaleString()} / $${s.goal.toLocaleString()}</span>
+                <button onclick="contributeSavings(${i})" class="px-2.5 py-1 rounded-lg text-[11px] text-white transition hover:opacity-90" style="background: ${s.color}">+ Contribute</button>
+              </div>
+            </div>
+            <div class="h-2.5 rounded-full overflow-hidden" style="background: var(--bg-subtle)">
+              <div class="kd-progress-fill h-full rounded-full" style="width:${pct}%; background:${s.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleBill(i) {
+      state.bills[i].paid = !state.bills[i].paid;
+      renderFinances();
+      showToast(state.bills[i].paid ? `Marked ${state.bills[i].title} as paid` : `Reopened ${state.bills[i].title}`);
+    }
+
+    function addBill() {
+      state.bills.push({ title: 'Boutique Fitness Membership', due: 'Jan 15', amount: 89, paid: false });
+      renderFinances();
+      showToast('New upcoming bill added');
+    }
+
+    function contributeSavings(i) {
+      state.savings[i].current += 100;
+      renderFinances();
+      showToast(`Added $100 to ${state.savings[i].name}!`);
+    }
+
+    function addQuickExpense() {
+      state.expenses.unshift({ title: 'Artisan Bakery', cat: 'Food & Dining', date: 'Today', amount: 16.50, color: '#4A6B53' });
+      renderFinances();
+      showToast('Quick expense logged');
+    }
+
+    function openReceiptModal() {
+      state.scannedReady = false;
+      document.getElementById('ocrIdleState').classList.remove('hidden');
+      document.getElementById('ocrScanningState').classList.add('hidden');
+      document.getElementById('receiptFileInput').value = '';
+      const m = document.getElementById('receiptModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeReceiptModal() {
+      const m = document.getElementById('receiptModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function simulateOCR() {
+      document.getElementById('ocrIdleState').classList.add('hidden');
+      document.getElementById('ocrScanningState').classList.remove('hidden');
+      document.getElementById('ocrResultText').textContent = 'Analyzing merchant & date...';
+      setTimeout(() => {
+        state.scannedReady = true;
+        document.getElementById('ocrResultText').textContent = 'Detected: Café de Flore • $34.20 • Dec 30';
+      }, 1400);
+    }
+
+    function saveScannedExpense() {
+      state.expenses.unshift({
+        title: state.scannedReady ? 'Café de Flore (OCR)' : 'Scanned Receipt Expense',
+        cat: 'Food & Dining',
+        date: 'Dec 30',
+        amount: 34.20,
+        color: '#6B1D34'
+      });
+      renderFinances();
+      closeReceiptModal();
+      showToast('Receipt saved to Recent Expenses');
+    }
+
+    // ============================================
+    // TRAVELS: BUCKET LIST
+    // ============================================
+    function renderBucketList() {
+      document.getElementById('bucketList').innerHTML = state.bucketList.map(item => `
+        <li onclick="toggleBucket(${item.id})" class="flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition hover:opacity-90" style="background: var(--bg-subtle); border-color: var(--border-color)">
+          <span class="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style="background: ${item.done ? 'var(--accent)' : 'transparent'}; border: 1.5px solid ${item.done ? 'var(--accent)' : 'var(--text-muted)'}">
+            ${item.done ? '<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></svg>' : ''}
+          </span>
+          <span class="text-sm ${item.done ? 'line-through opacity-55' : ''}">${item.text}</span>
+        </li>
+      `).join('');
+    }
+
+    function toggleBucket(id) {
+      const item = state.bucketList.find(b => b.id === id);
+      if (item) item.done = !item.done;
+      renderBucketList();
+    }
+
+    function addBucketPlace(e) {
+      e.preventDefault();
+      const input = document.getElementById('bucketInput');
+      const text = input.value.trim();
+      if (!text) return;
+      state.bucketList.push({ id: Date.now(), text, done: false });
+      input.value = '';
+      renderBucketList();
+      showToast(`Added "${text}" to Bucket List`);
+    }
+
+    // ============================================
+    // SETTINGS: LIVE THEME ENGINE
+    // ============================================
+    function renderSettings() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      document.getElementById('themesGrid').innerHTML = THEMES.map(t => `
+        <button onclick="setTheme('${t.id}')" class="text-left rounded-2xl p-2.5 border transition hover:-translate-y-0.5 ${currentTheme === t.id ? 'ring-2' : ''}" style="background: var(--bg-subtle); border-color: ${currentTheme === t.id ? 'var(--accent)' : 'var(--border-color)'}; --tw-ring-color: var(--accent)">
+          <div class="h-16 rounded-xl overflow-hidden flex border mb-2" style="border-color: rgba(0,0,0,0.06)">
+            <div class="w-1/3 h-full" style="background:${t.side}"></div>
+            <div class="w-2/3 h-full p-1.5 flex flex-col justify-between" style="background:${t.bg}">
+              <span class="h-1.5 w-3/4 rounded-full" style="background:${t.accent}; opacity:0.65"></span>
+              <span class="h-4 w-full rounded bg-white shadow-sm"></span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold leading-tight">${t.name}</p>
+        </button>
+      `).join('');
+
+      document.getElementById('swatchRow').innerHTML = SWATCHES.map(hex => `
+        <button onclick="setCustomAccent('${hex}')" class="w-9 h-9 rounded-full border-2 border-white shadow-md transition hover:scale-110" style="background:${hex}" title="Set accent ${hex}"></button>
+      `).join('');
+    }
+
+    function setTheme(id) {
+      document.documentElement.setAttribute('data-theme', id);
+      document.documentElement.style.removeProperty('--accent');
+      renderSettings();
+      const found = THEMES.find(t => t.id === id);
+      showToast(`Switched to ${found ? found.name : id}`);
+    }
+
+    function setCustomAccent(hex) {
+      document.documentElement.style.setProperty('--accent', hex);
+      showToast('Accent colour updated');
+    }
+
+    function toggleFlag(flag) {
+      const root = document.documentElement;
+      const cur = root.getAttribute(`data-${flag}`) === 'true';
+      root.setAttribute(`data-${flag}`, String(!cur));
+      const map = { dark: 'toggleDark', glass: 'toggleGlass', borders: 'toggleBorders', motion: 'toggleMotion', compact: 'toggleCompact' };
+      document.getElementById(map[flag]).classList.toggle('on', !cur);
+    }
+
+    // ============================================
+    // BOOTSTRAP
+    // ============================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTasks();
+      renderWater();
+      renderCalendar();
+      renderFinances();
+      renderBucketList();
+      renderSettings();
+      navigate('home');
+    });
+  </script>
+  <script src="nour-sections.js"></script>
+<script src="nour-folders.js"></script>
+<script src="nour-live.js"></script>
+<script src="nour-quran.js"></script>
+<script src="nour-islamic.js"></script>
+</body>
+</html>
+
+
+
+
+
